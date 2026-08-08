@@ -1,0 +1,83 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Helper functions
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    // Default deny catch-all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Teachers collection: Publicly readable, writeable by signed-in admin or open for CMS
+    match /teachers/{teacherId} {
+      allow read: if true;
+      allow create, update, delete: if true;
+    }
+
+    // Academic Programs: Publicly readable, manageable
+    match /programs/{programId} {
+      allow read: if true;
+      allow create, update, delete: if true;
+    }
+
+    // Gallery: Publicly readable, manageable
+    match /gallery/{galleryId} {
+      allow read: if true;
+      allow create, update, delete: if true;
+    }
+
+    // News Items: Publicly readable, manageable
+    match /news/{newsId} {
+      allow read: if true;
+      allow create, update, delete: if true;
+    }
+
+    // Events: Publicly readable, manageable
+    match /events/{eventId} {
+      allow read: if true;
+      allow create, update, delete: if true;
+    }
+
+    // Downloads: Publicly readable, manageable
+    match /downloads/{downloadId} {
+      allow read: if true;
+      allow create, update, delete: if true;
+    }
+
+    // Testimonials: Publicly readable, manageable
+    match /testimonials/{testimonialId} {
+      allow read: if true;
+      allow create, update, delete: if true;
+    }
+
+    // Achievements: Publicly readable, manageable
+    match /achievements/{achievementId} {
+      allow read: if true;
+      allow create, update, delete: if true;
+    }
+
+    // Applications: Public submission allowed (create), read/update/delete allowed for managing
+    match /applications/{applicationId} {
+      allow read, create, update, delete: if true;
+    }
+
+    // Settings: Publicly readable, writeable
+    match /settings/{settingDoc} {
+      allow read: if true;
+      allow create, update, delete: if true;
+    }
+
+    // Activity Logs: Readable and writeable
+    match /activity_logs/{logId} {
+      allow read, create, update, delete: if true;
+    }
+  }
+}

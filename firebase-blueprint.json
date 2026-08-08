@@ -1,0 +1,140 @@
+{
+  "entities": {
+    "TeacherProfile": {
+      "title": "TeacherProfile",
+      "description": "Teacher profile in Elite Integrated Academy",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "maxLength": 200 },
+        "photo": { "type": "string", "maxLength": 1024 },
+        "grade": { "type": "string", "maxLength": 100 },
+        "subject": { "type": "string", "maxLength": 100 },
+        "bio": { "type": "string", "maxLength": 2000 },
+        "qualification": { "type": "string", "maxLength": 200 },
+        "experience": { "type": "string", "maxLength": 100 },
+        "displayOrder": { "type": "number" },
+        "activeStatus": { "type": "boolean" }
+      },
+      "required": ["id", "name", "subject"]
+    },
+    "AcademicGrade": {
+      "title": "AcademicGrade",
+      "description": "Academic grade program description",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "level": { "type": "string", "maxLength": 100 },
+        "grade": { "type": "string", "maxLength": 100 },
+        "ageRange": { "type": "string", "maxLength": 100 },
+        "description": { "type": "string", "maxLength": 2000 },
+        "cbcfocus": { "type": "string", "maxLength": 1000 },
+        "iconName": { "type": "string", "maxLength": 100 }
+      },
+      "required": ["level", "grade", "description"]
+    },
+    "GalleryItem": {
+      "title": "GalleryItem",
+      "description": "School photo gallery item",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 200 },
+        "category": { "type": "string", "maxLength": 100 },
+        "imageUrl": { "type": "string", "maxLength": 1024 },
+        "description": { "type": "string", "maxLength": 1000 },
+        "date": { "type": "string", "maxLength": 50 }
+      },
+      "required": ["id", "title", "imageUrl"]
+    },
+    "NewsItem": {
+      "title": "NewsItem",
+      "description": "School news announcement or article",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 300 },
+        "category": { "type": "string", "maxLength": 100 },
+        "date": { "type": "string", "maxLength": 50 },
+        "author": { "type": "string", "maxLength": 100 },
+        "summary": { "type": "string", "maxLength": 1000 },
+        "content": { "type": "string", "maxLength": 10000 },
+        "imageUrl": { "type": "string", "maxLength": 1024 },
+        "readTime": { "type": "string", "maxLength": 50 }
+      },
+      "required": ["id", "title", "summary"]
+    },
+    "ApplicationRecord": {
+      "title": "ApplicationRecord",
+      "description": "Student admission application record",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "refNumber": { "type": "string", "maxLength": 50 },
+        "studentName": { "type": "string", "maxLength": 200 },
+        "parentName": { "type": "string", "maxLength": 200 },
+        "parentPhone": { "type": "string", "maxLength": 50 },
+        "parentEmail": { "type": "string", "maxLength": 100 },
+        "gradeApplied": { "type": "string", "maxLength": 100 },
+        "status": { "type": "string", "maxLength": 50 },
+        "submissionDate": { "type": "string", "maxLength": 50 }
+      },
+      "required": ["id", "refNumber", "studentName", "parentName", "parentPhone", "gradeApplied", "status"]
+    },
+    "WebsiteSettings": {
+      "title": "WebsiteSettings",
+      "description": "Global website configuration settings",
+      "type": "object",
+      "properties": {
+        "motto": { "type": "string", "maxLength": 500 },
+        "mission": { "type": "string", "maxLength": 1000 },
+        "vision": { "type": "string", "maxLength": 1000 },
+        "contactAddress": { "type": "string", "maxLength": 500 }
+      }
+    },
+    "ActivityLog": {
+      "title": "ActivityLog",
+      "description": "CMS activity audit log entry",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "action": { "type": "string", "maxLength": 200 },
+        "module": { "type": "string", "maxLength": 100 },
+        "user": { "type": "string", "maxLength": 100 },
+        "timestamp": { "type": "string", "maxLength": 100 },
+        "details": { "type": "string", "maxLength": 1000 },
+        "type": { "type": "string", "maxLength": 20 }
+      }
+    }
+  },
+  "firestore": {
+    "/teachers/{teacherId}": {
+      "schema": { "$ref": "#/entities/TeacherProfile" },
+      "description": "Collection of teacher profiles"
+    },
+    "/programs/{programId}": {
+      "schema": { "$ref": "#/entities/AcademicGrade" },
+      "description": "Collection of academic programs"
+    },
+    "/gallery/{galleryId}": {
+      "schema": { "$ref": "#/entities/GalleryItem" },
+      "description": "Collection of gallery photo items"
+    },
+    "/news/{newsId}": {
+      "schema": { "$ref": "#/entities/NewsItem" },
+      "description": "Collection of news items and announcements"
+    },
+    "/applications/{applicationId}": {
+      "schema": { "$ref": "#/entities/ApplicationRecord" },
+      "description": "Collection of admission applications submitted by parents"
+    },
+    "/settings/{settingDoc}": {
+      "schema": { "$ref": "#/entities/WebsiteSettings" },
+      "description": "CMS website configuration documents"
+    },
+    "/activity_logs/{logId}": {
+      "schema": { "$ref": "#/entities/ActivityLog" },
+      "description": "CMS system activity logs"
+    }
+  }
+}
